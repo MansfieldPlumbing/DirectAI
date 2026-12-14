@@ -1,0 +1,43 @@
+diff --git a/ggml/src/ggml-vulkan/CMakeLists.txt b/ggml/src/ggml-vulkan/CMakeLists.txt
+index d7dec92..64ce5d0 100644
+--- a/ggml/src/ggml-vulkan/CMakeLists.txt
++++ b/ggml/src/ggml-vulkan/CMakeLists.txt
+@@ -253,7 +253,11 @@ if (Vulkan_FOUND)
+                     vulkan-shaders-gen
+             COMMENT "Generate vulkan shaders for ${file}"
+         )
+-        target_sources(ggml-vulkan PRIVATE ${_ggml_vk_target_cpp})
++        if (file STREQUAL "scale.comp" AND GGML_VULKAN_SCALE_CPP)
++            target_sources(ggml-vulkan PRIVATE "${GGML_VULKAN_SCALE_CPP}")
++        else()
++            target_sources(ggml-vulkan PRIVATE ${_ggml_vk_target_cpp})
++        endif()
+         list(APPEND _ggml_vk_generated_shader_files ${_ggml_vk_target_cpp})
+     endforeach()
+ 
+diff --git a/tests/test-backend-ops.cpp b/tests/test-backend-ops.cpp
+index 081fb23..85f2d99 100644
+--- a/tests/test-backend-ops.cpp
++++ b/tests/test-backend-ops.cpp
+@@ -9953,6 +9953,11 @@ static std::vector<std::unique_ptr<test_case>> make_test_cases_eval() {
+     test_cases.emplace_back(new test_bin_bcast(ggml_add, GGML_TYPE_F32, {16, 5, 4, 3}, {1, 1, 1, 1}, 16));
+ 
+     test_cases.emplace_back(new test_scale());
++    for (int64_t n : {1, 127, 128, 511, 512, 513, 262145}) {
++        for (bool inplace : {false, true}) {
++            test_cases.emplace_back(new test_scale(GGML_TYPE_F32, {n, 1, 1, 1}, -0.75f, 0.125f, inplace));
++        }
++    }
+     test_cases.emplace_back(new test_scale(GGML_TYPE_F32, {10, 10, 10, 10}, 2.0f, 1.0f));
+     test_cases.emplace_back(new test_scale(GGML_TYPE_F32, {10, 10, 10, 10}, 2.0f, 1.0f, true)); // inplace test
+     test_cases.emplace_back(new test_scale(GGML_TYPE_F32, {100, 10, 10, 10}, 2.0f, 1.0f));
+@@ -11380,6 +11385,9 @@ static std::vector<std::unique_ptr<test_case>> make_test_cases_eval() {
+ // Test cases for performance evaluation: should be representative of real-world use cases
+ static std::vector<std::unique_ptr<test_case>> make_test_cases_perf() {
+     std::vector<std::unique_ptr<test_case>> test_cases;
++    for (int64_t n : {10000, 100000, 1048576}) {
++        test_cases.emplace_back(new test_scale(GGML_TYPE_F32, {n, 1, 1, 1}, 2.0f, 1.0f));
++    }
+ 
+     // SWIGLU at a 27B-class FFN width, fused [gate|up] vs split operands
+     // note: same bytes either way, so a backend that indexes them differently shows it here

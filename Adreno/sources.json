@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "reviewedDate": "2026-10-01",
+  "scope": "Adreno backend research; no executable backend promoted",
+  "immutableSources": [
+    {
+      "repository": "https://github.com/MansfieldPlumbing/DirectAI",
+      "commit": "c5f1725140bae45478340bbf854c48383de5198e",
+      "files": [
+        { "path": "src/Diffusion/DiffusionPipeline.cs", "gitBlob": "13b240d9e1758da9763b0b5af9c0f8a138febe6e", "blobVerified": true },
+        { "path": "docs/GRAPH-BUILDER-PLAN.md", "gitBlob": "d1730280bf87e6284411e46b3e1b2c395a1849cd", "blobVerified": true }
+      ]
+    },
+    {
+      "repository": "https://github.com/MansfieldPlumbing/Demucs_v4_TRT",
+      "commit": "5fbc61f648ad22a98e884c85e0441b430fbc03d8",
+      "files": [
+        { "path": "python/export_demucs_v4_pytorch_onnx.py", "gitBlob": "cf3a375d7ce0745017f2032c6731f12c662ddd81", "blobVerified": true }
+      ]
+    }
+  ],
+  "documentation": [
+    { "topic": "DirectML ARM64 deployment", "url": "https://blogs.windows.com/windowsdeveloper/2024/08/29/directml-expands-npu-support-to-copilot-pcs-and-webnn/", "identity": "Microsoft article dated 2024-08-29" },
+    { "topic": "DXC HLSL to SPIR-V", "url": "https://github.com/microsoft/DirectXShaderCompiler/wiki/SPIR%E2%80%90V-CodeGen", "identity": "Rolling official documentation" },
+    { "topic": "ONNX Runtime native WebGPU provider", "url": "https://onnxruntime.ai/docs/execution-providers/WebGPU-ExecutionProvider.html", "identity": "Rolling official documentation" },
+    { "topic": "ONNX Runtime DirectML provider", "url": "https://onnxruntime.ai/docs/execution-providers/DirectML-ExecutionProvider.html", "identity": "Rolling official documentation" },
+    { "topic": "LiteRT GPU acceleration", "url": "https://developers.google.com/edge/litert/next/gpu", "identity": "Official page reports update 2026-05-28" },
+    { "topic": "LiteRT CompiledModel API", "url": "https://developers.google.com/edge/litert/next/cpp", "identity": "Rolling official documentation" },
+    { "topic": "Cooperative matrices", "url": "https://docs.vulkan.org/refpages/latest/refpages/source/VK_KHR_cooperative_matrix.html", "identity": "Rolling Khronos specification" },
+    { "topic": "DXIL to SPIR-V ecosystem", "url": "https://github.com/HansKristian-Work/vkd3d-proton/blob/master/README.md", "identity": "Rolling upstream documentation; not a pinned release input" }
+  ],
+  "verificationLimits": [
+    "Documentation findings do not establish runtime availability in a particular Android package.",
+    "Subsystem observations are from a local working tree and are not reproducible release inputs.",
+    "No candidate was built, installed, or executed as an Android inference backend.",
+    "No proprietary kernel source, driver behavior, or binary extraction is established."
+  ]
+}
